@@ -36,15 +36,23 @@ export const ChassisModule: React.FC = () => {
     setEditingChassis({
       title: '',
       type: 'imported',
-      base_price: 250000,
+      base_price: 290000,
+      short_description: '',
+      image_url: '',
       chiller_support: true,
       is_active: true,
       specifications: {
-        slots: 45,
-        capacity: '400 Items',
-        dimensions: '1900 x 950 x 800 mm',
-        temperature_range: '4°C - 25°C',
-        power_consumption: '300W',
+        slots: 36,
+        capacity: '180-360 pcs',
+        dimensions: '600 × 830 × 1990 mm',
+        temperature_range: '4-25°C',
+        power_consumption: '360W',
+        display_type: '',
+        gross_weight: '',
+        connectivity: '',
+        gas: '',
+        payment: '',
+        material: '',
       },
     });
     setIsModalOpen(true);
@@ -288,6 +296,28 @@ export const ChassisModule: React.FC = () => {
                 </div>
               </div>
 
+              <div>
+                <label className="block text-xs font-bold text-slate-700 mb-1">Short Description</label>
+                <input
+                  type="text"
+                  value={editingChassis.short_description || ''}
+                  onChange={(e) => setEditingChassis({ ...editingChassis, short_description: e.target.value })}
+                  placeholder="e.g. Compact 36-slot chiller vending machine with SOHUB integration."
+                  className="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl focus:ring-2 focus:ring-[#ff751a] focus:outline-none"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold text-slate-700 mb-1">Image URL (Optional)</label>
+                <input
+                  type="text"
+                  value={editingChassis.image_url || ''}
+                  onChange={(e) => setEditingChassis({ ...editingChassis, image_url: e.target.value })}
+                  placeholder="https://... or /images/..."
+                  className="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl focus:ring-2 focus:ring-[#ff751a] focus:outline-none"
+                />
+              </div>
+
               <div className="flex items-center gap-3 p-3 bg-slate-50 border border-slate-200 rounded-xl">
                 <input
                   type="checkbox"
@@ -308,7 +338,7 @@ export const ChassisModule: React.FC = () => {
                     <label className="block text-[11px] font-semibold text-slate-600">Slots Count</label>
                     <input
                       type="number"
-                      value={editingChassis.specifications?.slots || 40}
+                      value={editingChassis.specifications?.slots || 0}
                       onChange={(e) =>
                         setEditingChassis({
                           ...editingChassis,
@@ -321,57 +351,39 @@ export const ChassisModule: React.FC = () => {
                       className="w-full px-3 py-1.5 text-xs border border-slate-300 rounded-lg"
                     />
                   </div>
-                  <div>
-                    <label className="block text-[11px] font-semibold text-slate-600">Capacity Description</label>
-                    <input
-                      type="text"
-                      value={editingChassis.specifications?.capacity || ''}
-                      onChange={(e) =>
-                        setEditingChassis({
-                          ...editingChassis,
-                          specifications: {
-                            ...editingChassis.specifications!,
-                            capacity: e.target.value,
-                          },
-                        })
-                      }
-                      className="w-full px-3 py-1.5 text-xs border border-slate-300 rounded-lg"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-[11px] font-semibold text-slate-600">Dimensions (WxDxH)</label>
-                    <input
-                      type="text"
-                      value={editingChassis.specifications?.dimensions || ''}
-                      onChange={(e) =>
-                        setEditingChassis({
-                          ...editingChassis,
-                          specifications: {
-                            ...editingChassis.specifications!,
-                            dimensions: e.target.value,
-                          },
-                        })
-                      }
-                      className="w-full px-3 py-1.5 text-xs border border-slate-300 rounded-lg"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-[11px] font-semibold text-slate-600">Power Consumption</label>
-                    <input
-                      type="text"
-                      value={editingChassis.specifications?.power_consumption || ''}
-                      onChange={(e) =>
-                        setEditingChassis({
-                          ...editingChassis,
-                          specifications: {
-                            ...editingChassis.specifications!,
-                            power_consumption: e.target.value,
-                          },
-                        })
-                      }
-                      className="w-full px-3 py-1.5 text-xs border border-slate-300 rounded-lg"
-                    />
-                  </div>
+                  {(
+                    [
+                      { key: 'capacity', label: 'Capacity', placeholder: 'e.g. 180-360 pcs' },
+                      { key: 'dimensions', label: 'Dimensions (WxDxH)', placeholder: 'e.g. 600 × 830 × 1990 mm' },
+                      { key: 'power_consumption', label: 'Power Consumption', placeholder: 'e.g. 360W / 220V' },
+                      { key: 'temperature_range', label: 'Chiller Temp.', placeholder: 'e.g. 4-25°C' },
+                      { key: 'display_type', label: 'Display', placeholder: 'e.g. 10-inch / 15.6-inch' },
+                      { key: 'gross_weight', label: 'Weight', placeholder: 'e.g. 122 kg' },
+                      { key: 'connectivity', label: 'Connectivity', placeholder: 'e.g. 4G SIM + WiFi' },
+                      { key: 'gas', label: 'Gas', placeholder: 'e.g. R290' },
+                      { key: 'payment', label: 'Payment', placeholder: 'e.g. Cashless / QR / POS' },
+                      { key: 'material', label: 'Material', placeholder: 'e.g. Metal, Glass & PVC' },
+                    ] as const
+                  ).map(({ key, label, placeholder }) => (
+                    <div key={key}>
+                      <label className="block text-[11px] font-semibold text-slate-600">{label}</label>
+                      <input
+                        type="text"
+                        placeholder={placeholder}
+                        value={(editingChassis.specifications?.[key] as string) || ''}
+                        onChange={(e) =>
+                          setEditingChassis({
+                            ...editingChassis,
+                            specifications: {
+                              ...editingChassis.specifications!,
+                              [key]: e.target.value,
+                            },
+                          })
+                        }
+                        className="w-full px-3 py-1.5 text-xs border border-slate-300 rounded-lg"
+                      />
+                    </div>
+                  ))}
                 </div>
               </div>
 
